@@ -99,9 +99,9 @@ async function entregarLinkCanal({ bot, channelId, chatId, mensagemSucesso, onEr
 }
 
 // ==========================================
-// 3. MÓDULO 1: ACERVO BRASIL
+// 3. MÓDULO 1: LIVEZINHA DOS CRIA
 // ==========================================
-function iniciarAcervoBrasil() {
+function iniciarLivezinhaDosCria() {
   if (!process.env.TOKEN_ACERVO) return console.log("⚠️ TOKEN_ACERVO ausente.");
 
   const bot = new TelegramBot(process.env.TOKEN_ACERVO, { polling: true });
@@ -110,61 +110,18 @@ function iniciarAcervoBrasil() {
   const pagamentosPendentes = new Map();
   const processados = new Set();
   const emProcessamento = new Set();
-  const usuariosAtivos = new Set();
 
-  const VIDEO_START = 'BAACAgEAAxkBAAMDasfXsVxDTJuo2F6Dz6BUJaPu6XAAAs0JAAJkbzlGBVE4HlctfSA9BA';
-
-  const mensagensDiarias = [
-    // Mensagem 1 (Índice 0 - VIDEO 01)
-    {
-      video: 'BAACAgEAAxkBAAIKfWsFrC5nttQjPAACKwIsj5n6AAHf6QAC3gcAAhVxMEQLC7_kYAHiDT0E',
-      foto: null,
-      texto: `🔥 Aqui sua tá GOZADA garantida 💦\n\n🎥 ATUALIZAÇÕES DIARIAS PRA VOCÊ GOZAR GOSTOSO TODOS OS DIAS!\n\n📁 MLKS ativos, passivos e versáteis\n📂 Chamadinhas selecionadas todos os dias\n💦 Só vídeos completos sem censura\n🍑 MALOKINHAS reais, só mlk gostoso da favela\n\n🎁 Assinou agora? Ganha:\n+20 grupos VIP Proibidus 🔑🔥\n\n✅ Entrada imediata\n♾ Acesso vitalício (paga uma vez só)\n👤 100% anônimo\n\nTá com tesão? Entra agora 👇`
-    },
-
-    // Mensagem 2 (Índice 1 - VIDEO+FOTO 02)
-    {
-      video: 'BAACAgEAAxkBAAIKgGsFrOMjH1L4II9zuPGFn0ZCxnLDAALfBwACFXEwRArVte0n7JZVPQQ',
-      foto: 'AgACAgEAAxkBAAIKf2sFrOMp5DDS73LshjFHATJ7ezxaAAKmDmsbFXEwRDtkKSVL_PZmAQADAgADeQADPQQ',
-      texto: `⚠️ ÚLTIMAS 6 VAGAS DE HOJE!\n\nVocê foi selecionado pro maior acervo de vazadinhos e chamadinhas de MLKS da favela 🔥\n\nO que te espera:\n\n🎥 Vídeos completos sem censura\n📱 Chamadinhas e lives vazadas\n🍑 Só maloka gostoso (ativo, passivo e versátil)\n🔥 ATUALIZAÇÕES DIARIAS PRA VOCÊ GOZAR GOSTOSO TODOS OS DIAS!\n🔒 Acesso vitalício + grupos de troca\n\nDepois de hoje o preço sobe.\n\nPara de enrolar e garante o seu 👇`
-    },
-
-    // Mensagem 3 (Índice 2 - VIDEO 03)
-    {
-      video: 'BAACAgEAAxkBAAIKg2sFrTmHQjvBHiSBbDfZ_eKzk7-dAALgBwACFXEwRKGlJ90ene0pPQQ',
-      foto: null,
-      texto: `Quer gozar vendo MLK da favela de verdade?\n\nAqui não tem modelo fake.\nAqui tem:\n\n🔥 Vazadinhos quentes\n🔥 Chamadinhas sujas\n🔥 Vídeos completos sem corte e sem censura\n🔥 ATUALIZAÇÕES DIARIAS PRA VOCÊ GOZAR GOSTOSO TODOS OS DIAS!\n🍑 Só malokinha gostoso da quebrada\n\nEntrada imediata + acesso vitalício + 100% anônimo.\n\nQuer gozar? Então entra agora 👇`
-    },
-
-    // Mensagem 4 (Índice 3 - VIDEO+FOTO 04)
-    {
-      video: 'BAACAgEAAxkBAAIKhmsFrZ-qyK6xPYdh25_ZrPgI18zTAALhBwACFXEwRHgDBwU3Pe4SPQQ',
-      foto: 'AgACAgEAAxkBAAIKhWsFrZ95XPBsvthYTzBg3ALqCo50AAKnDmsbFXEwRAYiffFAzKqrAQADAgADeAADPQQ',
-      texto: `🎉 PARABÉNS! VOCÊ FOI O SORTEADO DO DIA 🔥\n\nMais de 15.000 mídias de MLKS da favela organizadas pra você:\n\n✅ Vídeos completos sem censura\n✅ Chamadinhas e lives vazadas\n✅ Ativos, passivos e versáteis\n✅ ATUALIZAÇÕES DIARIAS PRA VOCÊ GOZAR GOSTOSO TODOS OS DIAS!\n✅ Acesso vitalício de verdade\n✅ Grupos VIP liberados\n\n⚠️ RESTAM APENAS 5 VAGAS NA PROMOÇÃO!\n\nPoucos minutos pra garantir ou perde a vaga.\n\nEntra e goza à vontade 👇`
-    }
-  ];
+  // Envie o vídeo no privado do bot para pegar o ID e cole abaixo
+  const VIDEO_START = 'COLE_AQUI_O_ID_DO_VIDEO';
 
   const botoesPlanos = {
     inline_keyboard: [
-      [{ text: "😈 PLANO MENSAL (R$ 14,90)", callback_data: "plano_mensal" }],
-      [{ text: "🔥 VITALÍCIO - R$ 29,90", callback_data: "plano_vitalicio" }]
+      [{ text: "💎 ACESSO VITALÍCIO - R$ 24,99 🔥", callback_data: "plano_vitalicio" }],
+      [{ text: "🥉 PLANO MENSAL - R$ 16,90", callback_data: "plano_mensal" }]
     ]
   };
 
-  const botaoVitalicio = {
-    inline_keyboard: [
-      [{ text: "💎 VITALÍCIO - 48% OFF 🔥", callback_data: "plano_vitalicio" }]
-    ]
-  };
-
-  // Mantém qualquer usuário que interagir registrado para os disparos 24h
-  bot.on('message', (msg) => {
-    if (msg?.chat?.id) {
-      usuariosAtivos.add(String(msg.chat.id));
-    }
-  });
-
-  // Captura IDs de fotos e vídeos enviados diretamente no privado do bot
+  // Puxador de IDs de fotos e vídeos enviados diretamente no privado do bot
   bot.on('photo', (msg) => {
     const fileId = msg.photo[msg.photo.length - 1].file_id;
     bot.sendMessage(msg.chat.id, `📸 <b>ID da Foto:</b>\n<code>${fileId}</code>`, { parse_mode: 'HTML' }).catch(() => {});
@@ -177,20 +134,23 @@ function iniciarAcervoBrasil() {
 
   bot.onText(/\/start/, async (msg) => {
     const chatId = msg.chat.id;
-    usuariosAtivos.add(String(chatId));
-    console.log(`[ACERVO] Novo usuário: ${chatId} | Total ativos: ${usuariosAtivos.size}`);
-
-    const textoLegenda = "🇧🇷 <b>ACERVO BRASIL +18</b> 🇧🇷\n\nAqui você encontra as melhores chamadinhas, lives e vazados com atualização todo dia.\n\nNada de enrolação, o link é gerado automaticamente após o pagamento.\n\n🌍 Payment via PayPal 15$ USD\n👉 acervobr55@gmail.com\nSend the proof of payment to: @hiagokff\n\nEscolhe seu acesso:\n\n😈 <b>PLANO MENSAL</b>\n👉 30 dias de acesso — R$ 14,90\n\n🔥 <b>Pagamento único. Acesso pra sempre.</b>\n👉 De <s>R$ 60,00</s> por apenas R$ 29,90\n\n⚠️ O acesso Vitalício está disponível até <b>" + getDataAmanha() + "</b>, são poucas vagas.\n\n🔒 Garante seu acesso agora 👇";
-    try { await bot.sendVideo(chatId, VIDEO_START, { caption: textoLegenda, parse_mode: "HTML", reply_markup: botoesPlanos }); }
-    catch (e) { await bot.sendMessage(chatId, textoLegenda, { parse_mode: "HTML", reply_markup: botoesPlanos }); }
+    const textoLegenda = `<b>🇧🇷 Livezinha dos Cria 🇧🇷</b>\n\n🔥 DE <s>R$ 40,00</s> POR APENAS <b>R$ 24,99</b>! 🔥\n\nE o melhor: <b>ACESSO VITALÍCIO!</b> 😍\n\n⏳ <b>PROMOÇÃO POR TEMPO LIMITADO, APROVEITA!</b>\n\n💰 De <s>R$ 39,99</s> por apenas <b>R$ 24,99</b> para ter acesso VITALÍCIO!\n👇 Aproveite antes que a promoção acabe e garanta seu acesso! 🔥`;
+    try {
+      if (VIDEO_START && VIDEO_START !== 'COLE_AQUI_O_ID_DO_VIDEO') {
+        await bot.sendVideo(chatId, VIDEO_START, { caption: textoLegenda, parse_mode: "HTML", reply_markup: botoesPlanos });
+      } else {
+        await bot.sendMessage(chatId, textoLegenda, { parse_mode: "HTML", reply_markup: botoesPlanos });
+      }
+    } catch (e) {
+      await bot.sendMessage(chatId, textoLegenda, { parse_mode: "HTML", reply_markup: botoesPlanos });
+    }
   });
 
   bot.on("callback_query", async (query) => {
     const chatId = query.message.chat.id;
-    usuariosAtivos.add(String(chatId));
     bot.answerCallbackQuery(query.id).catch(() => {});
     const plano = query.data === "plano_mensal" ? "mensal" : "vitalicio";
-    const valor = plano === "mensal" ? 14.90 : 29.90;
+    const valor = plano === "mensal" ? 16.90 : 24.99;
     const msgL = await bot.sendMessage(chatId, "⏳ Segura aí, gerando seu PIX...");
 
     try {
@@ -247,7 +207,6 @@ function iniciarAcervoBrasil() {
 
     try {
       pagamentosPendentes.delete(chatId);
-      usuariosAtivos.delete(chatId);
 
       const entregue = await entregarLinkCanal({
         bot,
@@ -265,86 +224,6 @@ function iniciarAcervoBrasil() {
       emProcessamento.delete(chave);
     }
   });
-
-  // Função de envio diário (Vídeo ou Vídeo+Foto + Texto + Botão Vitalício)
-  async function enviarMensagemDiaria(indiceMensagem) {
-    const item = mensagensDiarias[indiceMensagem];
-    if (!item) return;
-
-    const usuarios = Array.from(usuariosAtivos);
-    console.log(`[ACERVO - ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}] Enviando Mensagem ${indiceMensagem + 1} para ${usuarios.length} usuários`);
-
-    for (const chatId of usuarios) {
-      // 1º Envia o VÍDEO (isolado para não impedir o texto caso o file_id falhe)
-      if (item.video) {
-        try {
-          await bot.sendVideo(chatId, item.video);
-          await new Promise(r => setTimeout(r, 700));
-        } catch (errVideo) {
-          console.log(`[ACERVO] Aviso vídeo Mensagem ${indiceMensagem + 1} para ${chatId}:`, errVideo.message);
-        }
-      }
-
-      // 2º Envia a FOTO (apenas nas mensagens Video+Foto)
-      if (item.foto) {
-        try {
-          await bot.sendPhoto(chatId, item.foto);
-          await new Promise(r => setTimeout(r, 700));
-        } catch (errFoto) {
-          console.log(`[ACERVO] Aviso foto Mensagem ${indiceMensagem + 1} para ${chatId}:`, errFoto.message);
-        }
-      }
-
-      // 3º Envia o TEXTO + BOTÃO VITALÍCIO
-      try {
-        await bot.sendMessage(chatId, item.texto, {
-          parse_mode: "HTML",
-          reply_markup: botaoVitalicio
-        });
-
-        await new Promise(r => setTimeout(r, 350));
-      } catch (err) {
-        console.log(`[ACERVO] Erro ao enviar para ${chatId}:`, err.message);
-        usuariosAtivos.delete(String(chatId));
-      }
-    }
-  }
-
-  // Agendamentos 24h (Horário de Brasília)
-  const formatadorSP = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Sao_Paulo',
-    hourCycle: 'h23',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit'
-  });
-
-  let ultimoDisparoChave = '';
-  setInterval(() => {
-    const partes = formatadorSP.formatToParts(new Date());
-    const dia = Number(partes.find(p => p.type === 'day')?.value);
-    const hora = Number(partes.find(p => p.type === 'hour')?.value);
-    const minuto = Number(partes.find(p => p.type === 'minute')?.value);
-
-    if (minuto !== 16) return;
-
-    const chaveAtual = `${dia}-${hora}-${minuto}`;
-    if (ultimoDisparoChave === chaveAtual) return;
-
-    if (hora === 6 || hora === 12 || hora === 18) {
-      ultimoDisparoChave = chaveAtual;
-      enviarMensagemDiaria(0); // 06:16, 12:16, 18:16 -> Mensagem 1 (VIDEO 01)
-    } else if (hora === 9 || hora === 15) {
-      ultimoDisparoChave = chaveAtual;
-      enviarMensagemDiaria(2); // 09:16, 15:16 -> Mensagem 3 (VIDEO 03)
-    } else if (hora === 21 || hora === 3) {
-      ultimoDisparoChave = chaveAtual;
-      enviarMensagemDiaria(1); // 21:16, 03:16 -> Mensagem 2 (VIDEO+FOTO 02)
-    } else if (hora === 0) {
-      ultimoDisparoChave = chaveAtual;
-      enviarMensagemDiaria(3); // 00:16 -> Mensagem 4 (VIDEO+FOTO 04)
-    }
-  }, 20000);
 
   setInterval(() => {
     const agora = Date.now();
@@ -793,7 +672,7 @@ function iniciarAryanAlmeida() {
 // ==========================================
 // 7. INICIALIZADOR GLOBAL
 // ==========================================
-iniciarAcervoBrasil();
+iniciarLivezinhaDosCria();
 iniciarPrivateBoyBr();
 iniciarBielSalles();
 iniciarAryanAlmeida();
