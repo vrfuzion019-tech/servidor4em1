@@ -373,7 +373,7 @@ function iniciarPrivateBoyBr() {
   const emProcessamento = new Set();
 
   // Envie o vídeo no privado do bot para pegar o ID e cole abaixo
-  const VIDEO_START = 'COLE_AQUI_O_ID_DO_VIDEO';
+  const VIDEO_START = 'BAACAgEAAxkBAAMraw2DSsOmLcT1lFAvG05isdrT33wAAiMHAAIjM2hEpBGtOpYwRYY9BA';
   const botoesPlanos = {
     inline_keyboard: [
       [{ text: "💎 ACESSO VITALÍCIO - R$ 24,99 🔥", callback_data: "plano_vitalicio" }],
