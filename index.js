@@ -359,9 +359,9 @@ function iniciarAcervoBrasil() {
 }
 
 // ==========================================
-// 4. MÓDULO 2: MLK BRASILEIRO
+// 4. MÓDULO 2: PRIVATE BOY BR
 // ==========================================
-function iniciarMlkBrasileiro() {
+function iniciarPrivateBoyBr() {
   if (!process.env.TOKEN_TRIBO) return console.log("⚠️ TOKEN_TRIBO ausente.");
 
   const bot = new TelegramBot(process.env.TOKEN_TRIBO, { polling: true });
@@ -372,37 +372,56 @@ function iniciarMlkBrasileiro() {
   const processados = new Set();
   const emProcessamento = new Set();
 
-  const PHOTO_START = 'AgACAgEAAxkBAAMKauyYIIuALKzh6EyonG1XDDHExk8AArYMaxtC6mhHNVO84I4U0FIBAAMCAAN5AAM9BA';
+  // Envie o vídeo no privado do bot para pegar o ID e cole abaixo
+  const VIDEO_START = 'COLE_AQUI_O_ID_DO_VIDEO';
   const botoesPlanos = {
     inline_keyboard: [
-      [{ text: "🥉 MENSAL (R$ 14,90)", callback_data: "plano_mensal" }],
-      [{ text: "💎 VITALÍCIO - R$ 29,90 🔥", callback_data: "plano_vitalicio" }]
+      [{ text: "💎 ACESSO VITALÍCIO - R$ 24,99 🔥", callback_data: "plano_vitalicio" }],
+      [{ text: "🥉 PLANO MENSAL - R$ 16,90", callback_data: "plano_mensal" }]
     ]
   };
 
+  // Puxador de IDs de fotos e vídeos enviados diretamente no privado do bot
+  bot.on('photo', (msg) => {
+    const fileId = msg.photo[msg.photo.length - 1].file_id;
+    bot.sendMessage(msg.chat.id, `📸 <b>ID da Foto:</b>\n<code>${fileId}</code>`, { parse_mode: 'HTML' }).catch(() => {});
+  });
+
+  bot.on('video', (msg) => {
+    const fileId = msg.video.file_id;
+    bot.sendMessage(msg.chat.id, `🎥 <b>ID do Vídeo:</b>\n<code>${fileId}</code>`, { parse_mode: 'HTML' }).catch(() => {});
+  });
+
   bot.onText(/\/start/, async (msg) => {
     const chatId = msg.chat.id;
-    const textoLegenda = `<b>🇧🇷 MLK BRASILEIRO 🇧🇷</b>\n\nPapo reto, os conteúdos mais brabos, CHAMADINHAS, LIVES, VAZADINHOS que tu não acha em lugar nenhum, com atualizações diárias.\n\n🌍 Payment via PayPal 15$ USD\n👉 acervobr55@gmail.com\nSend the proof of payment to: @hiagokff\n\nEscolhe teu plano aí embaixo:\n\n🥉 <b>PLANO MENSAL</b>\n👉 Acesso por 30 dias - R$ 14,90\n\n💎 <b>PLANO VITALÍCIO</b> (OFERTA RELÂMPAGO)\n👉 DE <s>R$ 60,00</s> POR APENAS R$ 29,90 <b>(50% OFF 🔥)</b>\nPagamento único. O bagulho é teu pra sempre!\n\n🔥 GARANTE LOGO O TEU ACESSO 🔥`;
-    try { await bot.sendPhoto(chatId, PHOTO_START, { caption: textoLegenda, parse_mode: "HTML", reply_markup: botoesPlanos }); }
-    catch (e) { await bot.sendMessage(chatId, textoLegenda, { parse_mode: "HTML", reply_markup: botoesPlanos }); }
-    setTimeout(async () => { await bot.sendMessage(chatId, `⚠️ <b>Papo reto:</b> Assinantes tem um comando exclusivo (/resgatar) pra pegar o link de novo caso dê caô e o grupo caia.`, { parse_mode: 'HTML' }); }, 1000);
+    const textoLegenda = `<b>🇧🇷 PRIVATE BOY BR 🇧🇷</b>\n\n🔥 DE <s>R$ 39,99</s> POR APENAS <b>R$ 24,99</b>! 🔥\n\nE o melhor: <b>ACESSO VITALÍCIO!</b> 😍\n\n✅ Pagamento UNICO, sem mensalidade no VITALÍCIO \n✅ Acesso IMEDIATO \n✅ Atualizações com novos vídeos todos os dias\n✅ Conteúdos exclusivos no grupo VIP\nTambém temos plano mensal\n\n🔥 <b>O que você encontra no VIP:</b>\n- Conteúdos exclusivos de héteros no sigilo e amadorrs 😈\n- Vídeos de famosinhos fudendo e vazadinhos\n- Chamadinhas, Lives e muito mais! 🥵\n\n⏳ <b>PROMOÇÃO POR TEMPO LIMITADO, APROVEITA!</b>\n\n💰 De <s>R$ 39,99</s> por apenas <b>R$ 24,99</b> para ter acesso VITALÍCIO!\n👇 Aproveite antes que a promoção acabe e garanta seu acesso! 🔥`;
+    try {
+      if (VIDEO_START && VIDEO_START !== 'COLE_AQUI_O_ID_DO_VIDEO') {
+        await bot.sendVideo(chatId, VIDEO_START, { caption: textoLegenda, parse_mode: "HTML", reply_markup: botoesPlanos });
+      } else {
+        await bot.sendMessage(chatId, textoLegenda, { parse_mode: "HTML", reply_markup: botoesPlanos });
+      }
+    } catch (e) {
+      await bot.sendMessage(chatId, textoLegenda, { parse_mode: "HTML", reply_markup: botoesPlanos });
+    }
+    setTimeout(async () => { await bot.sendMessage(chatId, `⚠️ <b>Aviso importante:</b> Assinantes têm um comando exclusivo (/resgatar) pra pegar o link de novo caso dê algum problema e o grupo caia.`, { parse_mode: 'HTML' }); }, 1000);
   });
 
   bot.onText(/\/resgatar/, async (msg) => {
     const chatId = String(msg.chat.id);
-    if (!vitalicios.includes(chatId)) return bot.sendMessage(chatId, "❌ Tu não tem assinatura vitalícia ativa, cria.");
+    if (!vitalicios.includes(chatId)) return bot.sendMessage(chatId, "❌ Você não tem assinatura vitalícia ativa, mano.");
     try {
       const invite = await bot.createChatInviteLink(CHANNEL_ID, { member_limit: 1 });
-      await bot.sendMessage(chatId, `✅ <b>Assinante Vitalício na base!</b>\n\nPega teu novo link de acesso aí:\n\n${invite.invite_link}\n\n<i>(Papo reto: esse link é de uso único, não passa pra ninguém)</i>`, { parse_mode: 'HTML' });
-    } catch (e) { bot.sendMessage(chatId, "⚠️ Deu caô ao gerar o link."); }
+      await bot.sendMessage(chatId, `✅ <b>Assinante Vitalício confirmado!</b>\n\nPega seu novo link de acesso aí:\n\n${invite.invite_link}\n\n<i>(Importante: esse link é de uso único, não passe pra ninguém)</i>`, { parse_mode: 'HTML' });
+    } catch (e) { bot.sendMessage(chatId, "⚠️ Erro ao gerar o link. Tenta de novo."); }
   });
 
   bot.on("callback_query", async (query) => {
     const chatId = query.message.chat.id;
     bot.answerCallbackQuery(query.id).catch(() => {});
     const plano = query.data === "plano_mensal" ? "mensal" : "vitalicio";
-    const valor = plano === "mensal" ? 14.90 : 29.90;
-    const msgL = await bot.sendMessage(chatId, "⏳ Segura a onda, gerando teu PIX...");
+    const valor = plano === "mensal" ? 16.90 : 24.99;
+    const msgL = await bot.sendMessage(chatId, "⏳ Segura aí, gerando seu PIX...");
 
     try {
       const URL_WEBHOOK = `${getPublicUrl()}/webhook/tribo`;
@@ -427,13 +446,13 @@ function iniciarMlkBrasileiro() {
 
       await bot.sendMessage(
         chatId,
-        `💳 <b>PIX GERADO NO ESQUEMA</b>\n\n💰 Valor: R$ ${valor.toFixed(2).replace('.', ',')}\n\n<code>${qr}</code>\n\n📌 Toca no código aí em cima pra copiar.\n\n✅ O acesso cai na hora!`,
+        `💳 <b>PIX GERADO COM SUCESSO</b>\n\n💰 Valor: R$ ${valor.toFixed(2).replace('.', ',')}\n\n<code>${qr}</code>\n\n📌 Toque no código aí em cima pra copiar.\n\n✅ O acesso cai na hora!`,
         { parse_mode: "HTML" }
       );
       pagamentosPendentes.set(String(chatId), { timestamp: Date.now(), etapa: 0, paymentId: txid ? String(txid) : null });
     } catch (e) {
       bot.deleteMessage(chatId, msgL.message_id).catch(() => {});
-      bot.sendMessage(chatId, "⚠️ Instabilidade. Tenta de novo rapidinho.");
+      bot.sendMessage(chatId, "⚠️ Instabilidade. Tenta de novo.");
     }
   });
 
@@ -463,8 +482,8 @@ function iniciarMlkBrasileiro() {
         channelId: CHANNEL_ID,
         chatId,
         mensagemSucesso: (link) => plano === 'vitalicio'
-          ? `🎉 <b>PAGAMENTO APROVADO, CRIA!</b>\n\nLink do Grupo VIP: ${link}\n\n⚠️ <b>VISÃO:</b> Tu é Vitalício! Se der caô no grupo, digita /resgatar aqui no bot!`
-          : `🎉 <b>PAGAMENTO APROVADO, CRIA!</b>\n\nLink do Grupo VIP (30 dias): ${link}`
+          ? `🎉 <b>PAGAMENTO APROVADO!</b>\n\nLink do Grupo VIP: ${link}\n\n⚠️ <b>Aviso:</b> Você é Vitalício! Se der algum problema no grupo, digite /resgatar aqui no bot!`
+          : `🎉 <b>PAGAMENTO APROVADO!</b>\n\nLink do Grupo VIP (30 dias): ${link}`
       });
 
       if (entregue) {
@@ -482,10 +501,10 @@ function iniciarMlkBrasileiro() {
     const agora = Date.now();
     for (const [chatId, dados] of pagamentosPendentes.entries()) {
       const min = (agora - dados.timestamp) / 60000;
-      if (min >= 5 && dados.etapa === 0) { dados.etapa = 1; bot.sendMessage(chatId, `⏳ Coé! Vi que tu gerou o PIX mas não finalizou.\n\nO acesso é imediato, só falta o pagamento pra entrar na resenha! 🔥 Clica aí e garante antes que tu perca a vaga.`, { parse_mode: "HTML", reply_markup: botoesPlanos }).catch(()=>{}); }
-      else if (min >= 15 && dados.etapa === 1) { dados.etapa = 2; bot.sendMessage(chatId, `👀 Tá moscando?\n\nO grupo tá pegando fogo agora mermo! Copia o PIX ali em cima ou gera de novo. O bagulho é louco e sai na hora. 😈`, { parse_mode: "HTML", reply_markup: botoesPlanos }).catch(()=>{}); }
-      else if (min >= 30 && dados.etapa === 2) { dados.etapa = 3; bot.sendMessage(chatId, `⚠️ VISÃO: Teu código PIX vai expirar, parceiro!\n\nAinda dá tempo de garantir teu acesso. Finaliza o pagamento agora ou gera um novo código:`, { parse_mode: "HTML", reply_markup: botoesPlanos }).catch(()=>{}); }
-      else if (min >= 60 && dados.etapa === 3) { bot.sendMessage(chatId, `🚨 ÚLTIMA CHANCE!\n\nTeu pedido rodou e a vaga vai pro próximo cria da fila 👇`, { parse_mode: "HTML", reply_markup: botoesPlanos }).catch(()=>{}); pagamentosPendentes.delete(chatId); }
+      if (min >= 5 && dados.etapa === 0) { dados.etapa = 1; bot.sendMessage(chatId, `⏳ E aí, mano! Vi que você gerou o PIX mas não finalizou.\n\nO acesso é imediato, só falta o pagamento pra entrar! 🔥 Clica aí e garante antes que perca a vaga.`, { parse_mode: "HTML", reply_markup: botoesPlanos }).catch(()=>{}); }
+      else if (min >= 15 && dados.etapa === 1) { dados.etapa = 2; bot.sendMessage(chatId, `👀 Vai ficar moscando?\n\nO grupo tá bombando agora mesmo! Copia o PIX ali em cima ou gera de novo. O acesso é liberado na hora. 😈`, { parse_mode: "HTML", reply_markup: botoesPlanos }).catch(()=>{}); }
+      else if (min >= 30 && dados.etapa === 2) { dados.etapa = 3; bot.sendMessage(chatId, `⚠️ SE LIGA: Seu código PIX vai expirar, parceiro!\n\nAinda dá tempo de garantir seu acesso. Finaliza o pagamento agora ou gera um novo código:`, { parse_mode: "HTML", reply_markup: botoesPlanos }).catch(()=>{}); }
+      else if (min >= 60 && dados.etapa === 3) { bot.sendMessage(chatId, `🚨 ÚLTIMA CHANCE!\n\nSeu pedido foi cancelado e a vaga vai pro próximo da fila 👇`, { parse_mode: "HTML", reply_markup: botoesPlanos }).catch(()=>{}); pagamentosPendentes.delete(chatId); }
     }
   }, 60000);
 }
@@ -776,6 +795,6 @@ function iniciarAryanAlmeida() {
 // 7. INICIALIZADOR GLOBAL
 // ==========================================
 iniciarAcervoBrasil();
-iniciarMlkBrasileiro();
+iniciarPrivateBoyBr();
 iniciarBielSalles();
 iniciarAryanAlmeida();
