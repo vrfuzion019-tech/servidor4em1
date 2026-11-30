@@ -135,7 +135,7 @@ function iniciarLivezinhaDosCria() {
 
   bot.onText(/\/start/, async (msg) => {
     const chatId = msg.chat.id;
-    const textoLegenda = `<b>🇧🇷 Livezinha dos Cria 🇧🇷</b>\n\n🔥 DE <s>R$ 40,00</s> POR APENAS <b>R$ 24,99</b>! 🔥\n\nE o melhor: <b>ACESSO VITALÍCIO!</b> 😍\n\n⏳ <b>PROMOÇÃO POR TEMPO LIMITADO, APROVEITA!</b>\n\n💰 De <s>R$ 39,99</s> por apenas <b>R$ 24,99</b> para ter acesso VITALÍCIO!\n👇 Aproveite antes que a promoção acabe e garanta seu acesso! 🔥`;
+    const textoLegenda = `<b>🇧🇷 Livezinha dos Cria 🇧🇷</b>\n\n🔥 DE <s>R$ 40,00</s> POR APENAS <b>R$ 24,99</b>! 🔥\n\nE o melhor: <b>ACESSO VITALÍCIO!</b> 😍\n\n🍆 8K+ livezinhas com crias na pegação, brotheragem e muita putaria reunida no mesmo lugar. mais de 8 mil livezinhas e muita putaria no jeitinho que vocês gostam, assine agora 🔥\n\n⏳ <b>PROMOÇÃO POR TEMPO LIMITADO, APROVEITA!</b>\n\n💰 De <s>R$ 39,99</s> por apenas <b>R$ 24,99</b> para ter acesso VITALÍCIO!\n👇 Aproveite antes que a promoção acabe e garanta seu acesso! 🔥`;
     try {
       await bot.sendPhoto(chatId, PHOTO_START, { caption: textoLegenda, parse_mode: "HTML", reply_markup: botoesPlanos });
     } catch (e) {
