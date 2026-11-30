@@ -112,7 +112,7 @@ function iniciarLivezinhaDosCria() {
   const emProcessamento = new Set();
 
   // Envie o vídeo no privado do bot para pegar o ID e cole abaixo
-  const VIDEO_START = 'COLE_AQUI_O_ID_DO_VIDEO';
+  const VIDEO_START = 'AgACAgEAAxkBAAMHaw3nM1Wm9Z0ctE7jtoy24nMKr5kAAocOaxt1R3BEZysCGuAs5PsBAAMCAAN5AAM9BA';
 
   const botoesPlanos = {
     inline_keyboard: [
