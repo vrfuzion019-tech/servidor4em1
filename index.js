@@ -404,7 +404,6 @@ function iniciarPrivateBoyBr() {
     } catch (e) {
       await bot.sendMessage(chatId, textoLegenda, { parse_mode: "HTML", reply_markup: botoesPlanos });
     }
-    setTimeout(async () => { await bot.sendMessage(chatId, `⚠️ <b>Aviso importante:</b> Assinantes têm um comando exclusivo (/resgatar) pra pegar o link de novo caso dê algum problema e o grupo caia.`, { parse_mode: 'HTML' }); }, 1000);
   });
 
   bot.onText(/\/resgatar/, async (msg) => {
